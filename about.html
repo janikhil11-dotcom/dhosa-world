@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | The Dhosha World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white; font-family: 'Poppins', sans-serif;
+            text-align: center; margin: 0; padding: 0; min-height: 100vh;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        nav { background: rgba(0, 210, 255, 0.1); padding: 15px; border-bottom: 1px solid #333; }
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; transition: 0.3s; display: inline-block; }
+        nav a:hover { color: #00d2ff; transform: scale(1.1); }
+
+        .about-container {
+            max-width: 600px; margin: 50px auto; padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.05); border-radius: 30px;
+            border: 1px solid rgba(0, 210, 255, 0.2); backdrop-filter: blur(10px);
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+        }
+        .profile-img {
+            width: 130px; height: 130px; border-radius: 50%;
+            border: 3px solid #00d2ff; margin-bottom: 25px; object-fit: cover;
+            box-shadow: 0px 0px 20px rgba(0,210,255,0.3);
+        }
+        h2 { color: #00d2ff; margin-bottom: 15px; font-size: 26px; }
+        p { line-height: 1.8; color: #ccc; font-size: 16px; margin-bottom: 20px; }
+        
+        .social-links { margin-top: 35px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .social-btn {
+            text-decoration: none; color: white; padding: 12px 25px;
+            border-radius: 30px; border: 1px solid #00d2ff;
+            transition: 0.3s; font-weight: bold; font-size: 14px;
+        }
+        .social-btn:hover { background: #00d2ff; color: #1a1a2e; transform: scale(1.05); box-shadow: 0px 5px 15px rgba(0,210,255,0.3); }
+        .menu-btn { background: #00d2ff; color: #1a1a2e !important; width: 220px; }
+
+        footer { margin-top: 50px; color: #555; font-size: 11px; padding-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" style="border-bottom: 2px solid #00d2ff;">About Me</a>
+    </nav>
+
+    <div class="about-container">
+        <img src="nikhil.jpg" alt="Nikhil" class="profile-img">
+        
+        <h2>About The Dhosha World 🥙</h2>
+        <p>
+            Welcome! I'm <strong>Nikhil</strong>, a passionate developer who loves to create digital experiences and, of course, delicious Dosas! 
+        </p>
+        <p>
+            My mission is to bring the best, crispiest, and healthiest Dosas to your doorstep with just a click. Each Dosa is crafted with love and the freshest ingredients. Thanks for visiting my page!
+        </p>
+
+        <div class="social-links">
+            <a href="index.html" class="social-btn menu-btn">Check Our Menu 🌮</a>
+            
+            <div style="display: flex; gap: 15px; justify-content: center; width: 100%;">
+                <a href="https://wa.me/919895320026" class="social-btn">WhatsApp 💬</a>
+                <a href="https://instagram.com/nikhil_jz" class="social-btn">Instagram 📸</a>
+            </div>
+        </div>
+    </div> <footer>© 2026 Crafted with ❤️ by Nikhil jz</footer>
+
+</body>
+</html>

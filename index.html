@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dhosha World | Best Dosa in Town</title>
+    <link rel="icon" href="dhosha.jpg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white; font-family: 'Poppins', sans-serif;
+            text-align: center; padding: 0; margin: 0; overflow-x: hidden;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in-up { animation: slideUp 1.2s ease-out forwards; }
+        nav { background: rgba(0, 210, 255, 0.1); padding: 15px; border-bottom: 1px solid #333; }
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; transition: 0.3s; display: inline-block; }
+        nav a:hover { color: #00d2ff; transform: scale(1.1); text-shadow: 0px 0px 10px #00d2ff; }
+        .menu-card {
+            background: rgba(255, 255, 255, 0.05); border-radius: 20px;
+            border: 1px solid rgba(0, 210, 255, 0.2); overflow: hidden;
+            transition: 0.4s; backdrop-filter: blur(10px);
+        }
+        .menu-card:hover { transform: translateY(-10px); border-color: #00d2ff; box-shadow: 0px 10px 30px rgba(0, 210, 255, 0.3); }
+        .menu-img-box img { width: 100%; height: 200px; object-fit: cover; }
+        .menu-info { padding: 20px; text-align: left; }
+        .price { color: #00d2ff; font-size: 22px; font-weight: bold; }
+        .order-btn-sm, .social-btn { text-decoration: none; color: white; padding: 8px 18px; border-radius: 20px; border: 1px solid #00d2ff; transition: 0.3s; cursor: pointer; display: inline-block; }
+        .social-btn:hover, .order-btn-sm:hover { background: #00d2ff; color: #1a1a2e; transform: scale(1.1); }
+        .msg-btn-style {
+            width: 100%; padding: 15px; border-radius: 40px; font-weight: bold;
+            background: #00d2ff; color: #1a1a2e; border: none; cursor: pointer;
+            transition: 0.4s ease; box-shadow: 0px 5px 15px rgba(0, 210, 255, 0.3);
+        }
+        .msg-btn-style:hover { transform: scale(1.05); background: #fff; box-shadow: 0px 10px 25px #00d2ff; }
+        #dynamic-text { color: #00d2ff; border-right: 2px solid #00d2ff; padding-right: 5px; animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { border-color: transparent; } }
+    </style>
+</head>
+<body>
+
+    <div id="customAlert" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; backdrop-filter: blur(5px);">
+        <div style="background:#1a1a2e; padding:40px; border-radius:30px; text-align:center; border:2px solid #00d2ff; max-width:320px;">
+            <div style="font-size: 50px; margin-bottom: 20px;">✅</div>
+            <h2 style="color:#00d2ff; margin:0 0 10px 0;">Order Saved!</h2>
+            <p style="color:white; font-size: 14px; line-height: 1.6;">Opening WhatsApp to finalize your order. Please click 'Send' on the next screen.</p>
+            <button onclick="finalizeOrder()" style="background:#00d2ff; color:#1a1a2e; border:none; padding:12px 30px; border-radius:25px; cursor:pointer; font-weight:bold; margin-top: 20px; width: 100%;">OK, LET'S GO</button>
+        </div>
+    </div>
+
+    <div id="feedbackAlert" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; backdrop-filter: blur(8px);">
+        <div style="background:#1a1a2e; padding:35px; border-radius:30px; text-align:center; border:2px solid #00d2ff; max-width:380px; width:85%; box-shadow: 0px 0px 40px rgba(0,210,255,0.3); animation: slideUp 0.4s ease-out;">
+            <h3 style="color:#00d2ff; margin:0 0 20px 0; font-size: 22px;">Your Feedback 💬</h3>
+            <textarea id="feedbackText" placeholder="Write your suggestions here..." rows="5" style="width:100%; padding:15px; border-radius:15px; border:1px solid rgba(0,210,255,0.2); background:#111; color:white; margin-bottom:25px; font-family:'Poppins', sans-serif; outline:none; resize: none; box-sizing: border-box;"></textarea>
+            <div style="display:flex; gap:15px; justify-content: space-between;">
+                <button onclick="closeFeedback()" style="background:rgba(255,255,255,0.1); color:white; border:none; padding:12px 25px; border-radius:25px; cursor:pointer; flex:1; font-weight:bold; transition: 0.3s;">Cancel</button>
+                <button onclick="submitFeedback()" style="background:#00d2ff; color:#1a1a2e; border:none; padding:12px 25px; border-radius:25px; cursor:pointer; flex:1; font-weight:bold; transition: 0.3s; box-shadow: 0px 4px 10px rgba(0,210,255,0.2);">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" style="border-bottom: 2px solid #00d2ff;">Home</a>
+        <a href="about.html">About Me</a>
+    </nav>
+
+    <div style="padding: 40px 20px;">
+        <h1 style="color: white; font-size: 24px; margin-bottom: 5px;">Let's get ready to have</h1>
+        <div class="fade-in-up" style="font-size: 26px; font-weight: 800; color: white; margin-bottom: 10px;">𝒯𝒽𝑒 𝒹𝑜𝓈𝒶 𝓌𝑜𝓇𝓁𝒹</div>
+        <div style="font-size: 20px; height: 30px;">It's <span id="dynamic-text"></span></div>
+        <div style="background: white; padding: 10px; display: inline-block; border-radius: 20px; box-shadow: 0px 15px 40px rgba(0,0,0,0.6); margin-top: 30px;">
+            <img src="dosa world.jpg" width="280" style="border-radius: 15px; display: block;">
+        </div>
+    </div>
+
+    <div style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+        <h2 style="color: #00d2ff; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px;">Our Signature Menu 🥙</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+            <div class="menu-card">
+                <div class="menu-img-box"><img src="plain.jpg"></div>
+                <div class="menu-info">
+                    <h4>Classic Plain Dosa</h4>
+                    <p>Crispy, golden perfection.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="price">₹20</span><a href="#contact" class="order-btn-sm" onclick="selectDosa('Classic Plain Dosa')">Order</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-img-box"><img src="masala.jpg"></div>
+                <div class="menu-info">
+                    <h4>Masala Dosa</h4>
+                    <p>Secret spicy potato mash.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="price">₹80</span><a href="#contact" class="order-btn-sm" onclick="selectDosa('Masala Dosa')">Order</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-img-box"><img src="ghee.jpg"></div>
+                <div class="menu-info">
+                    <h4>Ghee Roast</h4>
+                    <p>Roasted with pure desi ghee.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="price">₹60</span><a href="#contact" class="order-btn-sm" onclick="selectDosa('Ghee Roast')">Order</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" style="padding: 30px; max-width: 400px; margin: 60px auto; background: rgba(0,210,255,0.03); border-radius: 25px; border: 1px solid rgba(0,210,255,0.2);">
+        <h2 style="color: #00d2ff; margin-bottom: 20px;">Order Your Dosa 🥙</h2>
+        <form onsubmit="event.preventDefault(); sendWhatsApp();" style="display: flex; flex-direction: column; gap: 15px;">
+            <input type="text" id="custName" placeholder="Your Name" required style="padding: 12px; border-radius: 10px; border: 1px solid #333; background: #1a1a2e; color: white;">
+            <input type="text" id="custContact" placeholder="Phone Number / Address" required style="padding: 12px; border-radius: 10px; border: 1px solid #333; background: #1a1a2e; color: white;">
+            <textarea id="orderItems" placeholder="Which Dosa do you want?" rows="3" style="padding: 12px; border-radius: 10px; border: 1px solid #333; background: #1a1a2e; color: white;"></textarea>
+            <button type="submit" class="msg-btn-style">Confirm Order 🚀</button>
+        </form>
+    </div>
+
+    <div style="margin-bottom: 50px;">
+        <a class="social-btn" onclick="sendFeedback()">Send Feedback 💬</a>
+    </div>
+
+    <p style="color: #555; font-size: 11px; padding-bottom: 30px;">© 2026 Crafted with ❤️ by Nikhil</p>
+
+    <script>
+        function selectDosa(dosaName) { document.getElementById('orderItems').value = "I want to order " + dosaName; }
+
+        const dynamicText = document.getElementById("dynamic-text");
+        const words = ["Delicious", "Crispy", "Healthy", "The Best!"];
+        let wordIdx = 0, charIdx = 0, isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIdx];
+            if (isDeleting) {
+                dynamicText.textContent = currentWord.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                dynamicText.textContent = currentWord.substring(0, charIdx + 1);
+                charIdx++;
+            }
+            if (!isDeleting && charIdx === currentWord.length) {
+                isDeleting = true;
+                setTimeout(type, 1500);
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                wordIdx = (wordIdx + 1) % words.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 100 : 200);
+            }
+        }
+
+        let finalMsg = ""; 
+        function sendWhatsApp() {
+            let name = document.getElementById('custName').value;
+            let contact = document.getElementById('custContact').value;
+            let item = document.getElementById('orderItems').value;
+            if(name === "" || contact === "") { alert("Please fill details!"); return; }
+            finalMsg = `*New Order From The Dhosa World* 🥙\n\n*Order:* ${item}\n*Name:* ${name}\n*Contact:* ${contact}`;
+            document.getElementById('customAlert').style.display = 'flex';
+        }
+        function finalizeOrder() {
+            window.open("https://wa.me/919895320026?text=" + encodeURIComponent(finalMsg));
+            document.getElementById('customAlert').style.display = 'none';
+        }
+
+        function sendFeedback() { document.getElementById('feedbackAlert').style.display = 'flex'; }
+        function closeFeedback() { document.getElementById('feedbackAlert').style.display = 'none'; document.getElementById('feedbackText').value = ""; }
+        function submitFeedback() {
+            let fb = document.getElementById('feedbackText').value;
+            if (fb.trim() !== "") {
+                let fbMsg = `*Feedback From The Dhosa World* 💬\n\n${fb}`;
+                window.open("https://wa.me/919895320026?text=" + encodeURIComponent(fbMsg));
+                closeFeedback();
+            } else { alert("Please write something!"); }
+        }
+        window.onload = type;
+    </script>
+</body>
+</html>
